@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>YAAN</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="../imagenes/iconopag.png">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #fff1f1, #ffe3e3);
+            color: #2b2b2b;
+        }
+
+        header {
+            background: linear-gradient(135deg, #b11226, #e53935);
+            color: #ffffff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header img { max-width: 160px; margin-bottom: 18px; }
+        header h1 { font-size: 34px; margin-bottom: 6px; letter-spacing: 1px; }
+        header p { font-size: 15px; opacity: 0.95; }
+
+        .container { max-width: 1000px; margin: 45px auto; padding: 0 20px; }
+
+        section {
+            background: #ffffff;
+            padding: 32px 38px;
+            margin-bottom: 30px;
+            border-radius: 16px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            position: relative;
+        }
+
+        section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #b11226, #e53935);
+            border-radius: 16px 16px 0 0;
+        }
+
+        section h2 {
+            color: #b11226;
+            margin-bottom: 15px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        section h2 i { color: #e53935; }
+
+        section p, section li {
+            font-size: 16px;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        section ul { padding-left: 20px; }
+        section ul li::marker { color: #e53935; }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .socials {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .socials a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            color: #ffffff;
+            background: #b11226;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .socials a i { font-size: 18px; }
+
+        .socials a:hover {
+            background: #e53935;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+        }
+
+        /* MAPA AJUSTADO */
+        .map {
+            margin-top: 22px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 3px solid #e53935;
+            width: 100%;
+            height: 400px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, #b11226, #e53935);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .back:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+        }
+
+        footer {
+            background: #b11226;
+            color: #ffffff;
+            text-align: center;
+            padding: 18px;
+            margin-top: 45px;
+            font-size: 14px;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 14px;
+        }
+
+        .lightbox span {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 26px; }
+            section { padding: 26px; }
+            .map { height: 280px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="../imagenes/YAAN.png" alt="Logo YAAN">
+    <h1>YAAN</h1>
+    <p>Educación superior · Formación profesional</p>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2><i class="fas fa-wheelchair"></i> Accesibilidad básica</h2>
+        <ul>
+            <li>Accesos adecuados para personas con discapacidad</li>
+            <li>Instalaciones señalizadas</li>
+            <li>Espacios funcionales y seguros</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2><i class="fas fa-graduation-cap"></i> Carreras</h2>
+        <ul>
+            <li>Licenciaturas en Administración de Empresas</li>
+            <li>Licenciaturas en Derecho</li>
+            <li>Licenciaturas en Pedagogía</li>
+            <li>Licenciaturas en Psicología</li>
+            <li>Programas académicos como Posgrados y Doctorados</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2><i class="fas fa-hands-helping"></i> Servicios de apoyo</h2>
+        <p>Asesoría académica, servicios escolares, biblioteca y orientación institucional.</p>
+    </section>
+
+    <section>
+        <h2><i class="fas fa-circle-info"></i> Información adicional</h2>
+        <p>YAAN es una institución comprometida con el desarrollo educativo y social de la región Huasteca.</p>
+    </section>
+
+    <section>
+        <h2><i class="fas fa-image"></i> Galería</h2>
+        <div class="gallery">
+            <img src="../imagenes/YAAN-1.jpg" onclick="abrirLightbox(this.src)">
+            <img src="../imagenes/YAAN-2.jpg" onclick="abrirLightbox(this.src)">
+            <img src="../imagenes/YAAN-3.jpg" onclick="abrirLightbox(this.src)">
+            <img src="../imagenes/YAAN-4.jpg" onclick="abrirLightbox(this.src)">
+            <img src="../imagenes/YAAN-5.jpg" onclick="abrirLightbox(this.src)">
+            <img src="../imagenes/YAAN-6.jpg" onclick="abrirLightbox(this.src)">
+        </div>
+    </section>
+
+    <section>
+        <h2><i class="fas fa-location-dot"></i> Dirección, contacto y redes sociales</h2>
+        <p><strong>Dirección:</strong> Tamazunchale, San Luis Potosí, México</p>
+        <p><strong><i class="fas fa-phone"></i> Teléfono:</strong> 444 552 9904</p>
+        <p><strong><i class="fas fa-envelope"></i> Email:</strong> admisionslp@universidadyaan.mx</p>
+
+        <div class="socials">
+            <a href="https://www.facebook.com/share/1C3RdA1KGK/?mibextid=wwXIfr" target="_blank">
+                <i class="fa-brands fa-facebook-f"></i> Facebook
+            </a>
+        </div>
+
+        <div class="map">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3699.9253888135663!2d-99.00400402596051!3d21.975826454580613!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d66d5c9dcbb129%3A0x99f41b2ac23eb15!2sUniversidad%20YAAN!5e0!3m2!1ses!2smx!4v1772666715306!5m2!1ses!2smx"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <a href="../index.html" class="back">← Volver al directorio</a>
+
+</div>
+
+<footer>
+    © 2026 YAAN
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <span onclick="cerrarLightbox()">×</span>
+    <img id="lightbox-img">
+</div>
+
+<script>
+    function abrirLightbox(src) {
+        document.getElementById("lightbox-img").src = src;
+        document.getElementById("lightbox").style.display = "flex";
+    }
+
+    function cerrarLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

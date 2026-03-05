@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Universidad del Desarrollo Emprendedor</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ICONOS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="../imagenes/UDE.jpg">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #e6f2ff, #d6ebff);
+            color: #1f2a33;
+        }
+
+        header {
+            background: linear-gradient(135deg, #032b47, #03345f);
+            color: #ffffff;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header img {
+            max-width: 170px;
+            margin-bottom: 18px;
+        }
+
+        header h1 {
+            font-size: 34px;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 15px;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 45px auto;
+            padding: 0 20px;
+        }
+
+        section {
+            background: #ffffff;
+            padding: 32px 38px;
+            margin-bottom: 30px;
+            border-radius: 16px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+            position: relative;
+        }
+
+        section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #053658, #074072);
+            border-radius: 16px 16px 0 0;
+        }
+
+        section h2 {
+            color: #052b46;
+            margin-bottom: 15px;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        section h2 i {
+            color: #063761;
+        }
+
+        section p,
+        section li {
+            font-size: 16px;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+
+        section ul {
+            padding-left: 20px;
+        }
+
+        section ul li::marker {
+            color: #053e70;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+        }
+
+        .socials {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .socials a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+            color: #ffffff;
+            background: #034675;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+        }
+
+        .socials a i {
+            font-size: 18px;
+        }
+
+        .socials a:hover {
+            background: #083863;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+        }
+
+        /* MAPA */
+        .map {
+            margin-top: 22px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 3px solid #073d6d;
+            width: 100%;
+            height: 400px;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 36px;
+            background: linear-gradient(135deg, #063557, #042a4b);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .back:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+        }
+
+        footer {
+            background: #053b63;
+            color: #ffffff;
+            text-align: center;
+            padding: 18px;
+            margin-top: 45px;
+            font-size: 14px;
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 14px;
+        }
+
+        .lightbox span {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 26px;
+            }
+
+            section {
+                padding: 26px;
+            }
+
+            .map {
+                height: 280px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="../imagenes/UDE1.jfif" alt="Logo UDE San Luis Potosí">
+    <h1>Universidad del Desarrollo Emprendedor</h1>
+    <p>Licenciaturas en 3 años · Plan Cuatrimestral</p>
+</header>
+
+<div class="container">
+
+    <section>
+        <h2><i class="fas fa-wheelchair"></i> Accesibilidad básica</h2>
+        <ul>
+            <li>Accesos adecuados para personas con movilidad reducida</li>
+        
+        </ul>
+    </section>
+
+    <section>
+        <h2><i class="fas fa-graduation-cap"></i> Carreras</h2>
+        <ul>
+            <li>Licenciatura en Administración de Empresas</li>
+            <li>Licenciatura en Pedagogía</li>
+            <li>Licenciatura en Psicología</li>
+            <li>Licenciatura en Derecho</li>
+            <li>Licenciatura en Criminología y Criminalística</li>
+            <li>Licenciatura enIngeniería Industrial</li>
+           
+        </ul>
+    </section>
+
+    <section>
+        <h2><i class="fas fa-hands-helping"></i> Servicios de apoyo</h2>
+        <p>Descuentos en Inscripciones, Convenios Municipales, Sin examen de admisión, Titulación Integrada  Modalidades Flexibles.</p>
+    </section>
+
+    <section>
+        <h2><i class="fas fa-circle-info"></i> Información adicional</h2>
+        <p>La UDE se distingue por ofrecer educación accesible, flexible y de calidad para el desarrollo profesional.</p>
+    </section>
+
+    <section>
+        <h2><i class="fas fa-image"></i> Galería</h2>
+        <div class="gallery">
+            <img src="../imagenes/UDE-1.jpg" onclick="abrirLightbox(this.src)">
+            <img src="../imagenes/UDE-2.jpg" onclick="abrirLightbox(this.src)">
+            <img src="../imagenes/UDE-3.jpg" onclick="abrirLightbox(this.src)">
+            <img src="../imagenes/UDE-4.jpg" onclick="abrirLightbox(this.src)">
+            <img src="../imagenes/UDE-5.jpg" onclick="abrirLightbox(this.src)">
+            <img src="../imagenes/UDE-6.jpg" onclick="abrirLightbox(this.src)">
+        </div>
+    </section>
+
+    <section>
+        <h2><i class="fas fa-location-dot"></i> Dirección, contacto y redes sociales</h2>
+        <p><strong>Dirección:</strong> San Luis Potosí, México</p>
+        <p><strong><i class="fas fa-phone"></i> Teléfono:</strong> 481 120 3492</p>
+
+        <div class="socials">
+            <a href="https://www.facebook.com/share/17ctgnShph/?mibextid=wwXIfr" target="_blank">
+                <i class="fa-brands fa-facebook-f"></i> Facebook
+            </a>
+        </div>
+
+        <div class="map">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3699.7656925433744!2d-99.01794242471665!3d21.981953979916792!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d66d57d2d4d941%3A0xfef3c78d8e15613b!2sUDE%20Universidad!5e0!3m2!1ses!2smx!4v1772667672652!5m2!1ses!2smx"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <a href="../index.html" class="back">← Volver al directorio</a>
+
+</div>
+
+<footer>
+    © 2026 UDE San Luis Potosí
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+    <span onclick="cerrarLightbox()">×</span>
+    <img id="lightbox-img">
+</div>
+
+<script>
+    function abrirLightbox(src) {
+        document.getElementById("lightbox-img").src = src;
+        document.getElementById("lightbox").style.display = "flex";
+    }
+
+    function cerrarLightbox() {
+        document.getElementById("lightbox").style.display = "none";
+    }
+</script>
+
+</body>
+</html>

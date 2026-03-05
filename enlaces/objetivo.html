@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Objetivo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ICONO EN LA PESTAÑA -->
+     <link rel="icon" type="image/png" href="../imagenes/iconopag.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <style>
+        /* Reset básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #4e73df, #fdfffeea);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+
+        .contenedor {
+            background: white;
+            padding: 25px 40px;
+            border-radius: 20px;
+            max-width: 900px;
+            width: 50%;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        /* LOGO separado del cuadro */
+        .logo {
+            width: 300px;
+            margin: 30px 60px 60px 0;
+            display: block;
+        }
+
+        h1 {
+            color: #4e73df;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: #4e73df;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: #2e59d9;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== AJUSTE PARA CELULAR ===== */
+        @media (max-width: 600px) {
+
+            body {
+                height: auto;
+                padding: 20px;
+            }
+
+            .contenedor {
+                width: 100%;
+                padding: 25px 20px;
+            }
+
+            .logo {
+                width: 150px;
+                margin: 20px 0 40px 0;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <img src="../imagenes/logo1.png" alt="Logo" class="logo">
+
+    <div class="contenedor">
+
+        <h1>Nuestro Objetivo</h1>
+        <p>
+            Desarrollar un directorio integral y actualizado de universidades 
+            en Ciudad Valles, que centralice información relevante sobre programas académicos, 
+            planes de estudio, requisitos de ingreso, ubicación, servicios, becas y contactos 
+            de cada institución, con el fin de apoyar la orientación educativa, facilitar la toma 
+            de decisiones informadas y fortalecer la vinculación entre las universidades y la 
+            comunidad local.
+        </p> 
+
+        <h1>Beneficios</h1>
+        <p>
+            Mejora el acceso a la información educativa de manera centralizada y confiable.
+            Facilita la planificación académica y profesional de los estudiantes.
+            Contribuye al desarrollo educativo y social de Ciudad Valles.
+            Refuerza la visibilidad de las universidades locales y sus programas.
+        </p>
+
+        <a href="../index.html" class="btn">← Volver al directorio</a>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Directorio de Universidades</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ICONO DE LA PESTAÑA -->
+    <link rel="icon" type="image/png" href="imagenes/iconopag.png">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            color: #0281ff;
+            background:
+                linear-gradient(rgba(0,0,0,.541), rgba(110,161,219,0)),
+                url("imagenes/fondo.jpg");
+            background-size: cover;
+            background-attachment: fixed;
+        }
+
+        .logo {
+    position: absolute;
+    top: 30px;   /* ↑ aumenté 20px para bajarla */
+    right: 30px;
+    width: 70px;
+}
+        .btn {
+            padding: 15px 27px;
+            background: #5981cc;
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .header-flex {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header-flex .btn {
+            position: absolute;
+            left: -90px;
+            bottom: -60px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #011aff61, #3f52a1);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 52px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 30px 25px;
+            text-align: center;
+            box-shadow: 0 18px 40px rgba(0,0,0,.12);
+        }
+
+        .card h3 {
+            font-size: 16px;
+            color: #3a3a3a;
+            margin-bottom: 15px;
+            min-height: 44px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 160px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: 2px solid #3a3a3a;
+            color: #3a3a3a;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* ✔ RATING CON PALOMITAS */
+        .rating {
+            font-size: 22px;
+            margin: 8px 0;
+        }
+
+        .rating span {
+            cursor: pointer;
+            color: #ccc;
+            margin: 0 2px;
+        }
+
+        .rating span.active {
+            color: #2ecc71;
+        }
+
+        footer {
+            background: #f1f4f8;
+            text-align: center;
+            padding: 18px;
+            margin-top: 60px;
+        }
+
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 600px) {
+            .grid { grid-template-columns: 1fr; }
+
+            .logo {
+                width: 50px;
+                right: 15px;
+            }
+
+            header h1 {
+                font-size: 34px;
+            }
+
+            .header-flex .btn {
+                left: 10px;
+                bottom: -45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <img src="imagenes/logo1.png" class="logo">
+    <div class="header-flex">
+
+        <h1>Directorio de Universidades</h1>
+    </div>
+    <p>Información Básica Sobre Universidades de Cd. Valles S.L.P.</p>
+</header>
+
+<div class="container">
+<div class="grid">
+
+<div class="card">
+<h3>Universidad Intercultural de San Luis Potosí</h3>
+<img src="imagenes/UICSLP.png">
+
+<a href="enlaces/universidad1.html">Más información</a>
+</div>
+
+<div class="card">
+<h3>Universidad Autónoma de San Luis Potosí</h3>
+<img src="imagenes/UASLP.jpg">
+
+<a href="enlaces/universidad2.html">Más información</a>
+</div>
+
+<div class="card">
+<h3>Instituto Tecnológico de Ciudad Valles</h3>
+<img src="imagenes/TEC.jpg">
+
+<a href="enlaces/universidad3.html">Más información</a>
+</div>
+
+<div class="card">
+<h3>Escuela Normal de Estudios Superiores</h3>
+<img src="imagenes/ENESMAPO.jpg">
+
+<a href="enlaces/universidad4.html">Más información</a>
+</div>
+
+<div class="card">
+<h3>Instituto Universitario del Centro de México</h3>
+<img src="imagenes/EDUCEM.jpg">
+
+<a href="enlaces/universidad5.html">Más información</a>
+</div>
+
+<div class="card">
+<h3>Instituto Politécnico de Estudios Superiores de los Valles de Oxitipa</h3>
+<img src="imagenes/IPESVO.jpg">
+
+<a href="enlaces/universidad6.html">Más información</a>
+</div>
+
+<div class="card">
+<h3>Universidad Pedagógica Nacional</h3>
+<img src="imagenes/UPN.jpeg">
+
+<a href="enlaces/universidad7.html">Más información</a>
+</div>
+
+<div class="card">
+<h3>Universidad YAAN</h3>
+<img src="imagenes/YAAN.png">
+
+<a href="enlaces/universidad8.html">Más información</a>
+</div>
+
+<div class="card">
+<h3>Instituto de Ciencias y Estudios Superiores de San Luis Potosí</h3>
+<img src="imagenes/ICES.png">
+
+<a href="enlaces/universidad9.html">Más información</a>
+</div>
+
+<div class="card">
+<h3>Universidad del Desarrollo Emprendedor</h3>
+<img src="imagenes/UDE.png">
+
+<a href="enlaces/universidad10.html">Más información</a>
+</div>
+
+</div>
+</div>
+<div id="rating-footer" style="text-align:center; margin-top:20px;">
+  <h3 style="color:white;">Califica esta página</h3>
+  <div class="star-rating" style="font-size:40px; color:white;">
+    <span data-value="1">★</span>
+    <span data-value="2">★</span>
+    <span data-value="3">★</span>
+    <span data-value="4">★</span>
+    <span data-value="5">★</span>
+  </div>
+</div>
+
+<script>
+const stars = document.querySelectorAll('#rating-footer .star-rating span');
+let savedRating = localStorage.getItem('pageRating') || 0;
+
+function updateStars(rating) {
+  stars.forEach((star, i) => {
+    star.style.color = (i < rating) ? 'white' : '#555'; // blanco activo, gris tenue inactivo
+  });
+}
+
+updateStars(savedRating);
+
+stars.forEach(star => {
+  star.addEventListener('click', () => {
+    const rating = star.dataset.value;
+    localStorage.setItem('pageRating', rating);
+    updateStars(rating);
+  });
+});
+</script>
+
+
+<footer>© 2026 Directorio de Universidades</footer>
+
+<script>
+document.querySelectorAll('.rating').forEach(r => {
+    const id = r.dataset.id;
+    const saved = localStorage.getItem(id) || 0;
+
+    r.innerHTML = [...r.textContent].map((s,i)=>
+        `<span class="${i < saved ? 'active' : ''}">✔</span>`
+    ).join('');
+
+    r.querySelectorAll('span').forEach((check,i)=>{
+        check.onclick = () => {
+            localStorage.setItem(id, i + 1);
+            r.querySelectorAll('span').forEach((s,j)=>
+                s.classList.toggle('active', j <= i)
+            );
+        }
+    });
+});
+</script>
+
+</body>
+</html>
